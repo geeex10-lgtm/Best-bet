@@ -443,37 +443,7 @@ bbUser=null;
 bbRefreshUser().catch(e=>console.error(e));
 }
 });
-<section id="live-scores-section">
-  <h2>⚽ Live Football Scores</h2>
-  <p id="live-scores-status">Loading scores...</p>
-  <pre id="live-scores"></pre>
-<script>
-async function loadLiveScores() {
-  const container = document.getElementById("live-scores");
 
-  if (!container) return;
-
-  container.innerHTML = "Loading football scores...";
-
-  try {
-    const response = await fetch(
-      "https://bbrmhtouyapvvlzxazez.supabase.co/functions/v1/live-scores",
-      {
-        headers: {
-          "apikey": "YOUR_SUPABASE_PUBLISHABLE_KEY"
-        }
-      }
-    );
-
-    const data = await response.json();
-    container.textContent = JSON.stringify(data, null, 2);
-
-  } catch (error) {
-    container.textContent = "Unable to load football scores.";
-  }
-}
-
-loadLiveScores();
 </script>
 </body>
 </html>
