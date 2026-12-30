@@ -443,7 +443,11 @@ bbUser=null;
 bbRefreshUser().catch(e=>console.error(e));
 }
 });
-</script><script>
+<section id="live-scores-section">
+  <h2>⚽ Live Football Scores</h2>
+  <p id="live-scores-status">Loading scores...</p>
+  <pre id="live-scores"></pre>
+<script>
 async function loadLiveScores() {
   const container = document.getElementById("live-scores");
 
