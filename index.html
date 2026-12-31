@@ -466,7 +466,7 @@ bbRefreshUser().catch(e=>console.error(e));
     container.textContent = JSON.stringify(data, null, 2);
     status.textContent = "Football scores loaded!";
   } catch (error) {
-    status.textContent = "Could not load scores. Please try again.";
+    status.textContent = error.message;
   }
 }
 
