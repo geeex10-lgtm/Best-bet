@@ -460,7 +460,7 @@ bbRefreshUser().catch(e=>console.error(e));
       }
     );
 
-    if (!response.ok) throw new Error("Unable to load scores");
+    if (!response.ok) throw new Error("Supabase error: " + response.status + " " + await response.text());;
 
     const data = await response.json();
     container.textContent = JSON.stringify(data, null, 2);
